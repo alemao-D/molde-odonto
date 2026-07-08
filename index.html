@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dra. Camila Santos | OdontoVida</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue: #2454FF; --blue-dark: #1a3fd4; --blue-pale: #EEF3FF;
+      --cyan: #06B6D4; --ink: #0D1733; --slate: #667085; --white: #FFFFFF;
+      --ff-display: 'Plus Jakarta Sans', sans-serif; --ff-body: 'Inter', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--ff-body); color: var(--ink); background: var(--white); overflow-x: hidden; }
+
+    /* ── NAVBAR ── */
+    .header {
+      height: 88px; width: 100%; background: white;
+      border-bottom: 1px solid rgba(0,0,0,.07);
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    }
+    .nav-container {
+      max-width: 1440px; margin: auto; padding: 0 80px;
+      height: 88px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { display: flex; align-items: center; gap: .75rem; }
+    .nav-logo img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; }
+    .nav-logo-text { font-family: var(--ff-display); font-weight: 800; font-size: 1rem; color: var(--ink); }
+    .nav-logo-text span { color: var(--blue); }
+    .nav-links { display: flex; gap: 40px; list-style: none; }
+    .nav-links a { font-size: .9rem; font-weight: 500; color: #667085; text-decoration: none; transition: color .2s; }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-cta {
+      background: var(--blue); color: white;
+      font-family: var(--ff-display); font-weight: 700; font-size: .875rem;
+      height: 48px; padding: 0 28px; border-radius: 999px;
+      text-decoration: none; transition: background .2s; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: .5rem;
+    }
+    .nav-cta:hover { background: var(--blue-dark); }
+    @media (max-width: 768px) { .nav-links { display: none; } .nav-container { padding: 0 24px; } }
+
+    /* ── HERO ── */
+    .hero { background: #EEF3FF; overflow: hidden; padding-top: 88px; min-height: 100vh; display: flex; align-items: center; }
+    .hero-container {
+      max-width: 1440px; margin: auto;
+      padding: 40px 80px 80px 80px;
+      display: grid; grid-template-columns: 1.1fr 0.9fr;
+      align-items: center; gap: 70px; width: 100%;
+    }
+    .hero-content { max-width: 650px; }
+    .hero-location {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 15px; font-weight: 500; color: #6F7889; margin-bottom: 28px;
+    }
+    .hero-h1 {
+      font-family: var(--ff-display); font-weight: 800;
+      font-size: 78px; line-height: 0.95; letter-spacing: -3px;
+      color: #0D1733; max-width: 650px;
+    }
+    .hero-h1 em { font-style: normal; color: var(--blue); }
+    .hero-sub {
+      max-width: 520px; font-size: 23px; line-height: 1.7;
+      font-weight: 400; color: #667085; margin-top: 32px;
+    }
+    .hero-actions { display: flex; gap: 18px; margin-top: 42px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: var(--blue); color: white;
+      font-family: var(--ff-display); font-weight: 600; font-size: 1rem;
+      height: 56px; padding: 0 32px; border-radius: 16px;
+      text-decoration: none; transition: background .2s; white-space: nowrap;
+      box-shadow: 0 4px 20px rgba(36,84,255,.3);
+    }
+    .btn-primary:hover { background: var(--blue-dark); }
+    .btn-outline {
+      display: inline-flex; align-items: center;
+      height: 56px; padding: 0 32px; border-radius: 16px;
+      border: 1px solid var(--blue); background: white; color: var(--blue);
+      font-family: var(--ff-display); font-weight: 600; font-size: 1rem;
+      text-decoration: none; transition: background .2s, color .2s; white-space: nowrap;
+    }
+    .btn-outline:hover { background: var(--blue); color: white; }
+    .hero-social-proof { display: flex; align-items: center; gap: 12px; margin-top: 32px; }
+    .hero-avatars { display: flex; }
+    .hero-avatars img {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 2px solid white; margin-left: -8px; object-fit: cover;
+    }
+    .hero-avatars img:first-child { margin-left: 0; }
+    .hero-stars { font-size: 14px; color: #F59E0B; }
+    .hero-stars strong { color: #0D1733; }
+    .hero-proof-sub { font-size: 14px; color: #6F7889; margin-top: 2px; }
+    .hero-image {
+      width: 100%; max-width: 620px; height: 720px;
+      margin-left: auto; background: #ECECEC;
+      border-radius: 40px; overflow: hidden; position: relative;
+    }
+    .hero-image img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center top;
+    }
+    @media (max-width: 1024px) {
+      .hero-container { grid-template-columns: 1fr; padding: 40px 24px 60px; gap: 40px; }
+      .hero-h1 { font-size: 48px; letter-spacing: -1.5px; }
+      .hero-sub { font-size: 18px; }
+      .hero-image { height: 400px; max-width: 100%; }
+    }
+
+    @media (max-width: 768px) {
+      /* Services section - center only this section on mobile */
+      .services .services-header { text-align: center; align-items: center; }
+      .services .section-sub { text-align: center; }
+      .services .section-h2 { text-align: center; }
+      .services .eyebrow { text-align: center; }
+
+      /* Prevent horizontal scroll */
+      html, body { overflow-x: hidden; max-width: 100%; }
+
+      /* Navbar */
+      .nav-container { padding: 0 20px; }
+      .nav-links { display: none; }
+
+      /* Hero */
+      .hero { min-height: auto; padding-top: 88px; }
+      .hero-container {
+        grid-template-columns: 1fr;
+        display: flex;
+        flex-direction: column;
+        padding: 32px 20px 48px;
+        gap: 36px;
+        width: 100%;
+      }
+      .hero-content { max-width: 100%; width: 100%; }
+      .hero-location { font-size: 14px; margin-bottom: 20px; }
+      .hero-h1 {
+        font-size: clamp(32px, 9vw, 44px);
+        line-height: 1.05;
+        letter-spacing: -1.5px;
+        max-width: 100%;
+        word-break: keep-all;
+        overflow-wrap: break-word;
+      }
+      .hero-sub { font-size: 16px; line-height: 1.6; margin-top: 20px; max-width: 100%; }
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        margin-top: 28px;
+      }
+      .btn-primary, .btn-outline {
+        width: 100%;
+        justify-content: center;
+        height: 52px;
+        font-size: .9375rem;
+      }
+      .hero-social-proof { margin-top: 24px; flex-wrap: wrap; gap: 10px; }
+      .hero-image {
+        width: 100%;
+        max-width: 100%;
+        height: 320px;
+        border-radius: 24px;
+        order: 2;
+        margin: 0 auto;
+      }
+      .hero-image img { object-position: center top; }
+
+      /* Sections */
+      section { padding: 3.5rem 5%; }
+
+      /* Services */
+      .services-header { flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
+      .services-grid { grid-template-columns: 1fr; }
+
+      /* About */
+      .about-inner {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .about-float { right: 1rem; bottom: -1rem; padding: 1rem; }
+      .about-float .big { font-size: 1.75rem; }
+
+      /* Testimonials */
+      .testimonials-grid { grid-template-columns: 1fr; }
+
+      /* CTA */
+      .cta-inner { flex-direction: column; gap: 2rem; }
+      .cta-map { width: 100%; }
+      .cta-map iframe { width: 100%; height: 260px; }
+
+      /* Footer */
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+        padding: 0 20px;
+        gap: 1rem;
+      }
+    }
+
+    /* ── STATS ── */
+    .stats { background: radial-gradient(circle at 50% 0%, #142449 0%, #060B1A 100%); padding: 4rem 0; }
+    .stats-inner {
+      display: grid; grid-template-columns: repeat(4,1fr);
+      max-width: 1440px; margin: 0 auto;
+      padding: 0 80px; gap: 20px;
+    }
+    .stat {
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(126,182,226,.16);
+      border-radius: 24px;
+      padding: 2.5rem 1.75rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform .4s cubic-bezier(.16,1,.3,1), border-color .4s ease, box-shadow .4s ease;
+    }
+    .stat::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 1.5rem;
+      width: 24px; height: 2px;
+      background: rgba(147,197,253,.45);
+      border-radius: 999px;
+    }
+    .stat:hover {
+      transform: translateY(-4px);
+      border-color: rgba(126,182,226,.4);
+      box-shadow: 0 20px 40px rgba(0,0,0,.35), 0 0 32px rgba(59,130,246,.16);
+    }
+    .stat-icon {
+      width: 56px; height: 56px; margin: 0 auto .875rem;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+      border-radius: 16px; color: #3B82F6;
+      transition: transform .4s cubic-bezier(.16,1,.3,1);
+    }
+    .stat:hover .stat-icon { transform: scale(1.08); }
+    .stat-icon svg { width: 26px; height: 26px; }
+    .stat-num {
+      font-family: var(--ff-display); font-size: 3rem;
+      font-weight: 800; color: white; line-height: 1;
+      letter-spacing: -.03em; margin-bottom: .5rem;
+      text-shadow: 0 0 24px rgba(59,130,246,.35);
+    }
+    .stat-num span { color: #60A5FA; }
+    .stat-label {
+      font-size: .68rem; color: rgba(255,255,255,.5);
+      font-weight: 700; line-height: 1.5;
+      text-transform: uppercase; letter-spacing: .1em;
+    }
+    @media (max-width: 768px) {
+      .stats-inner { grid-template-columns: repeat(2,1fr); padding: 0 20px; gap: 12px; }
+      .stat { padding: 1.75rem 1.25rem 1.5rem; border-radius: 18px; }
+      .stat-icon { width: 48px; height: 48px; border-radius: 14px; }
+      .stat-icon svg { width: 22px; height: 22px; }
+      .stat-num { font-size: 2.25rem; }
+    }
+
+        /* ── SECTIONS ── */
+    section { padding: 6rem 8%; }
+    .eyebrow { font-family: var(--ff-display); font-size: .6875rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); margin-bottom: 1rem; display: block; }
+    .section-h2 { font-family: var(--ff-display); font-size: clamp(1.75rem, 3.5vw, 2.625rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.15; color: var(--ink); margin-bottom: 1rem; }
+    .section-h2 em { font-style: normal; color: var(--blue); }
+    .section-sub { color: #667085; line-height: 1.7; max-width: 500px; }
+
+    /* ── SERVICES ── */
+    .services { background: var(--blue-pale); }
+    .services-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; margin-bottom: 3rem; flex-wrap: wrap; max-width: 1200px; margin-left: auto; margin-right: auto; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; max-width: 1200px; margin: 0 auto; }
+    .service-card { background: white; border-radius: 16px; padding: 2rem; transition: transform .2s, box-shadow .2s; }
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(36,84,255,.1); }
+    .service-icon { width: 52px; height: 52px; border-radius: 14px; background: var(--blue-pale); color: var(--blue); display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; }
+    .service-icon svg { width: 26px; height: 26px; }
+    .service-card h3 { font-family: var(--ff-display); font-size: 1.0625rem; font-weight: 700; margin-bottom: .5rem; }
+    .service-card p { font-size: .875rem; color: #667085; line-height: 1.6; }
+    @media (max-width: 900px) { .services-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 600px) { .services-grid { grid-template-columns: 1fr; } }
+
+    /* ── CLINIC SECTION ── */
+    .clinic-section { background: white; }
+    .clinic-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; max-width: 1200px; margin: 0 auto; }
+    .clinic-photos { display: flex; flex-direction: column; gap: 16px; }
+    .clinic-photos img { width: 100%; display: block; height: auto; }
+    .clinic-list { list-style: none; display: flex; flex-direction: column; gap: .875rem; margin: 1.5rem 0 2rem; }
+    .clinic-list li { display: flex; align-items: center; gap: .875rem; font-size: .9375rem; color: var(--ink); font-weight: 500; }
+    .clinic-list li::before { content: ''; display: block; width: 22px; height: 22px; border-radius: 50%; background: var(--blue); flex-shrink: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E"); background-size: 13px; background-repeat: no-repeat; background-position: center; }
+    .clinic-text p { color: #667085; line-height: 1.75; }
+    @media (max-width: 768px) {
+      .clinic-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .clinic-photos img { width: 100%; height: auto; }
+    }
+
+    /* ── ABOUT ── */
+    .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; max-width: 1200px; margin: 0 auto; }
+    .about-img-wrap { position: relative; }
+    .about-img-wrap img { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: top; border-radius: 28px; }
+    .about-float { position: absolute; bottom: -1.5rem; right: -1.5rem; background: var(--blue); color: white; padding: 1.5rem; border-radius: 16px; text-align: center; }
+    .about-float .big { font-family: var(--ff-display); font-size: 2.25rem; font-weight: 800; display: block; }
+    .about-float .small { font-size: .75rem; opacity: .8; }
+    .about-content p { color: #667085; line-height: 1.75; margin-bottom: 1.25rem; }
+    .about-list { list-style: none; display: flex; flex-direction: column; gap: .75rem; margin: 1.75rem 0; }
+    .about-list li { display: flex; align-items: center; gap: .875rem; font-size: .9375rem; color: var(--ink); font-weight: 500; }
+    .about-list li::before { content: ''; display: block; width: 22px; height: 22px; border-radius: 50%; background: var(--blue); flex-shrink: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E"); background-size: 13px; background-repeat: no-repeat; background-position: center; }
+    @media (max-width: 900px) { .about-inner { grid-template-columns: 1fr; gap: 2.5rem; } .about-float { right: 1rem; } }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { background: #0D1733; }
+    .testimonials .section-h2 { color: white; }
+    .testimonials .eyebrow { color: #06B6D4; }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 3rem; max-width: 1200px; margin-left: auto; margin-right: auto; }
+    .testimonial-card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 16px; padding: 2rem; }
+    .testimonial-stars { color: #FCD34D; font-size: 1rem; margin-bottom: 1rem; }
+    .testimonial-card blockquote { color: rgba(255,255,255,.85); font-size: .9375rem; line-height: 1.7; font-style: italic; margin-bottom: 1.5rem; }
+    .testimonial-author { display: flex; align-items: center; gap: .875rem; }
+    .testimonial-author img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,.25); }
+    .testimonial-author-info strong { display: block; font-family: var(--ff-display); color: white; font-size: .9375rem; font-weight: 700; }
+    .testimonial-author-info span { font-size: .8125rem; color: rgba(255,255,255,.5); }
+    @media (max-width: 900px) { .testimonials-grid { grid-template-columns: 1fr; } }
+
+    /* ── CTA ── */
+    .cta-section { background: var(--blue-pale); padding: 6rem 8%; }
+    .cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 4rem; flex-wrap: wrap; max-width: 1200px; margin: 0 auto; }
+    .cta-content .section-h2 { margin-bottom: 1rem; }
+    .cta-content .section-sub { margin-bottom: 2rem; }
+    .whatsapp-btn {
+      display: inline-flex; align-items: center; gap: .75rem;
+      background: #25D366; color: white;
+      font-family: var(--ff-display); font-weight: 700; font-size: 1.0625rem;
+      padding: 1rem 2.5rem; border-radius: 999px; text-decoration: none;
+      box-shadow: 0 6px 28px rgba(37,211,102,.35); transition: background .2s, transform .15s;
+    }
+    .whatsapp-btn:hover { background: #1DB954; transform: translateY(-2px); }
+    .whatsapp-btn svg { width: 22px; height: 22px; }
+    .cta-map iframe { width: 560px; height: 440px; border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,.12); border: 0; display: block; }
+    @media (max-width: 768px) { .cta-inner { flex-direction: column; } .cta-map { width: 100%; } .cta-map iframe { width: 100%; height: 280px; } }
+
+    /* ── FOOTER ── */
+    footer { background: #0D1733; color: rgba(255,255,255,.6); padding: 3rem 0; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; max-width: 1440px; margin: 0 auto; padding: 0 80px; }
+    .footer-logo { font-family: var(--ff-display); font-weight: 800; color: white; font-size: 1rem; }
+    footer p { font-size: .8125rem; }
+    footer a { color: rgba(255,255,255,.6); text-decoration: none; }
+    footer a:hover { color: white; }
+  </style>
+</head>
+<body>
+
+<!--
+  ═══════════════════════════════════════════════════════
+  MOLDE PARA PROSPECÇÃO — GUIA RÁPIDO DE EDIÇÃO
+  ═══════════════════════════════════════════════════════
+  Pra reskinar pra um novo prospect, usa Ctrl+F e troca:
+
+  1. "Camila Santos"      → nome do(a) dentista real
+  2. "OdontoVida"         → nome da clínica real
+  3. "5583999999999"      → WhatsApp real (todos os links wa.me)
+  4. "99999-9999"         → mesmo telefone, formato exibido
+  5. "João Pessoa"        → cidade real
+  6. "20 anos" / "20+"    → tempo de experiência real (aparece
+                            no hero, nas stats, na seção sobre
+                            a clínica e na seção sobre a dentista)
+  7. As 5 divs marcadas com "EDITAR:" → trocar por <img> com
+     foto real (clínica, consultório, dentista)
+  8. Endereço + mapa (seção "Agende agora") → endereço real
+  9. Cor de marca: variável --blue no início do <style>, se
+     quiser mudar a paleta pra esse cliente
+
+  Serviços, depoimentos e stats já são genéricos o bastante
+  pra maioria dos prospects — só ajusta se fizer sentido.
+  ═══════════════════════════════════════════════════════
+-->
+
+<!-- NAVBAR -->
+<header class="header">
+  <div class="nav-container">
+    <div class="nav-logo">
+      <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#2454FF,#06B6D4);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3C7 3 5 5 5 7.5c0 3 1.5 4.5 1.5 7.5H9l1 4 1-4h2l1 4 1-4h2.5c0-3 1.5-4.5 1.5-7.5C19 5 17 3 15 3c-1 0-2 .5-3 1.5C11 3.5 10 3 9 3z"/></svg>
+      </div>
+      <div class="nav-logo-text">Odonto<span>Vida</span></div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#depoimentos">Depoimentos</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <a href="https://wa.me/5583999999999" class="nav-cta">Agendar consulta</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-container">
+    <div class="hero-content">
+      <div class="hero-location">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        João Pessoa • PB
+      </div>
+      <h1 class="hero-h1">Mais de 20 anos<br/>cuidando do sorriso<br/>das famílias de<br/><em>João Pessoa.</em></h1>
+      <p class="hero-sub">Ortodontia, Endodontia, Implantes e Estética Dental com atendimento humanizado e planejamento individual para cada paciente.</p>
+      <div class="hero-actions">
+        <a href="https://wa.me/5583999999999?text=Olá+Dra.+Camila!+Gostaria+de+agendar+uma+consulta." class="btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Agendar pelo WhatsApp
+        </a>
+        <a href="#servicos" class="btn-outline">Conhecer tratamentos</a>
+      </div>
+      <div class="hero-social-proof">
+        <div class="hero-avatars">
+          <img src="https://i.pravatar.cc/40?img=47" alt=""/>
+          <img src="https://i.pravatar.cc/40?img=44" alt=""/>
+          <img src="https://i.pravatar.cc/40?img=15" alt=""/>
+          <img src="https://i.pravatar.cc/40?img=22" alt=""/>
+        </div>
+        <div>
+          <div class="hero-stars">★★★★★ <strong>5.0 no Google</strong></div>
+          <div class="hero-proof-sub">Mais de 200 sorrisos transformados</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-image">
+      <!-- EDITAR: trocar esta div por <img src="foto-real.jpg" alt="Nome da Clínica"/> -->
+      <div style="width:100%;height:100%;background:linear-gradient(160deg,#2454FF 0%,#1a3fd4 55%,#06B6D4 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:rgba(255,255,255,.9);text-align:center;padding:2rem;">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg>
+        <span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:.95rem;">Foto da clínica ou da(o) dentista</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <div class="stat-num">20<span>+</span></div>
+      <div class="stat-label">Anos de experiência clínica</div>
+    </div>
+    <div class="stat">
+      <div class="stat-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.65));">
+  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+</svg>
+      </div>
+      <div class="stat-num">5.0<span style="margin-left:7px">★</span></div>
+      <div class="stat-label">Avaliações reais no Google</div>
+    </div>
+    <div class="stat">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75v4.5m0-4.5h-4.5m4.5 0L15 9m5.25 11.25v-4.5m0 4.5h-4.5m4.5 0L15 15"/></svg>
+      </div>
+      <div class="stat-num">4<span>+</span></div>
+      <div class="stat-label">Especialidades integradas</div>
+    </div>
+    <div class="stat">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.746 3.746 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/></svg>
+      </div>
+      <div class="stat-num">100<span>%</span></div>
+      <div class="stat-label">Dedicação e conforto sem dor</div>
+    </div>
+  </div>
+</div>
+
+<section class="services" id="servicos">
+  <div class="services-header">
+    <div>
+      <span class="eyebrow">Especialidades</span>
+      <h2 class="section-h2">Cuidado completo<br/>para o seu <em>sorriso</em></h2>
+    </div>
+    <p class="section-sub">Da saúde bucal à estética, oferecemos tratamentos modernos com tecnologia e atenção individualizada.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4h4l-2 17z"/><path d="M12 2v14"/><path d="M9.5 9h5M9.5 13h5"/></svg></div><h3>Endodontia</h3><p>Tratamento de canal com precisão e tecnologia para eliminar a dor e salvar o dente natural.</p></div>
+    <div class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9c0 4 4 6 8 6s8-2 8-6"/><rect x="2.5" y="7.5" width="3" height="3" rx="0.5"/><rect x="10.5" y="13.5" width="3" height="3" rx="0.5"/><rect x="18.5" y="7.5" width="3" height="3" rx="0.5"/></svg></div><h3>Ortodontia</h3><p>Aparelhos fixos e removíveis para corrigir o alinhamento com conforto e resultados duradouros.</p></div>
+    <div class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="7" height="14" rx="3"/><path d="M16 2L18 6L22 8L18 10L16 14L14 10L10 8L14 6Z"/></svg></div><h3>Facetas em Resina</h3><p>Transforme seu sorriso com facetas de alta estética — resultado natural, bonito e acessível.</p></div>
+    <div class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="5" rx="2"/><path d="M9 9h6l-1.3 10.5L12 21l-1.7-1.5z"/><path d="M9.6 12.5h4.8M10.3 16h3.4"/></svg></div><h3>Implante Dentário</h3><p>Substitua dentes perdidos com implantes de titânio que funcionam como dentes naturais, pra sempre.</p></div>
+    <div class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="7" r="4"/><line x1="14.1" y1="9.9" x2="4" y2="21"/></svg></div><h3>Clínica Geral</h3><p>Consultas, limpezas, restaurações e cuidados preventivos para manter sua saúde bucal em dia.</p></div>
+    <div class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="4" x2="14" y2="14"/><line x1="18" y1="4" x2="10" y2="14"/><circle cx="12" cy="11.5" r="1.5"/><path d="M14 14l1.5 1.5M10 14l-1.5 1.5"/></svg></div><h3>Cirurgia Dentária</h3><p>Extrações e cirurgias orais com segurança, conforto e acompanhamento completo.</p></div>
+  </div>
+</section>
+
+
+<section class="clinic-section">
+  <div class="clinic-inner">
+    <div class="clinic-photos">
+      <!-- EDITAR: trocar por <img src="foto-real.jpg" alt="Diagnóstico digital"/> -->
+      <div style="width:100%;aspect-ratio:4/3;border-radius:16px;background:linear-gradient(160deg,#EEF3FF 0%,#dbe6ff 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#2454FF;">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg>
+        <span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:.75rem;">Diagnóstico digital</span>
+      </div>
+      <!-- EDITAR: trocar por <img src="foto-real.jpg" alt="Consultório"/> -->
+      <div style="width:100%;aspect-ratio:4/3;border-radius:16px;background:linear-gradient(160deg,#EEF3FF 0%,#dbe6ff 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#2454FF;">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg>
+        <span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:.75rem;">Consultório</span>
+      </div>
+    </div>
+    <div class="clinic-text">
+      <span class="eyebrow">Sobre a Clínica</span>
+      <h2 class="section-h2">Mais de 20 anos<br/>transformando sorrisos<br/>em <em>João Pessoa</em></h2>
+      <p>A OdontoVida nasceu do desejo de unir excelência técnica e atendimento verdadeiramente humano. Aqui, cada paciente é recebido com atenção, cuidado e um plano de tratamento feito sob medida para os seus objetivos.</p>
+      <ul class="clinic-list">
+        <li>Atendimento humanizado e sem dor</li>
+        <li>Tecnologia de ponta e diagnóstico digital</li>
+        <li>Especialista com mais de 20 anos de experiência</li>
+        <li>Ambiente acolhedor e confortável</li>
+        <li>Planos de tratamento transparentes</li>
+      </ul>
+      <a href="https://wa.me/5583999999999?text=Olá+Dra.+Camila!+Gostaria+de+agendar+uma+avaliação." class="whatsapp-btn">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Agende sua avaliação
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="about-inner">
+    <div class="about-img-wrap">
+      <!-- EDITAR: trocar por <img src="foto-real.jpg" alt="Nome do(a) dentista"/> -->
+      <div style="width:100%;aspect-ratio:3/4;border-radius:28px;background:linear-gradient(160deg,#2454FF 0%,#0D1733 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:rgba(255,255,255,.9);">
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:.9rem;text-align:center;padding:0 1.5rem;">Foto do(a) dentista aqui</span>
+      </div>
+      <div class="about-float">
+        <span class="big">20<span style="color:#06B6D4">+</span></span>
+        <span class="small">anos cuidando<br/>de sorrisos</span>
+      </div>
+    </div>
+    <div class="about-content">
+      <span class="eyebrow">Quem sou</span>
+      <h2 class="section-h2">Cuidado e dedicação em cada <em>sorriso</em></h2>
+      <p>Sou a Dra. Camila Santos, especialista em Endodontia e Ortodontia com mais de 20 anos dedicados a reconstruir sorrisos em João Pessoa.</p>
+      <p>Acredito que um bom atendimento vai além da técnica — é sobre acolher, ouvir e tratar cada paciente com o respeito e a atenção que merece.</p>
+      <ul class="about-list">
+        <li>Especialista em Endodontia</li>
+        <li>Especialista em Ortodontia</li>
+        <li>Mais de 20 anos de experiência</li>
+        <li>Atendimento humanizado e personalizado</li>
+        <li>Tecnologia e materiais de ponta</li>
+      </ul>
+      <a href="https://wa.me/5583999999999?text=Olá+Dra.+Camila!+Gostaria+de+agendar+uma+consulta." class="btn-primary">Falar com a Dra. Camila →</a>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="depoimentos">
+  <div style="max-width:1200px;margin:0 auto">
+  <span class="eyebrow">Depoimentos</span>
+  <h2 class="section-h2">O que nossos pacientes <em style="color:#06B6D4">dizem</em></h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><blockquote>"A Dra. Camila é incrível! Fiz o tratamento de canal com ela e não senti nada. Profissional muito atenciosa e cuidadosa. Saí sem dor e com o dente salvo!"</blockquote><div class="testimonial-author"><img src="https://i.pravatar.cc/100?img=47" alt="Ana Paula Silva"/><div class="testimonial-author-info"><strong>Ana Paula Silva</strong><span>Endodontia</span></div></div></div>
+    <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><blockquote>"Coloquei facetas em resina e o resultado foi além do que eu esperava. Sorriso completamente transformado. A doutora tem um olhar artístico muito especial."</blockquote><div class="testimonial-author"><img src="https://i.pravatar.cc/100?img=15" alt="Marcos Ferreira"/><div class="testimonial-author-info"><strong>Marcos Ferreira</strong><span>Facetas em Resina</span></div></div></div>
+    <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><blockquote>"Tratamento de ortodontia finalizado! Superou todas as expectativas. A Dra. Camila acompanha de perto cada etapa e deixa o paciente seguro e confiante."</blockquote><div class="testimonial-author"><img src="https://i.pravatar.cc/100?img=49" alt="Fernanda Lima"/><div class="testimonial-author-info"><strong>Fernanda Lima</strong><span>Ortodontia</span></div></div></div>
+  </div>
+  </div>
+</section>
+
+<section class="cta-section" id="contato">
+  <div class="cta-inner">
+    <div class="cta-content">
+      <span class="eyebrow">Agende agora</span>
+      <h2 class="section-h2">Seu sorriso merece<br/>um cuidado <em>especial</em></h2>
+      <p class="section-sub">Fale agora pelo WhatsApp. Atendemos de segunda a sexta, das 8h às 16h30.</p>
+      <a href="https://wa.me/5583999999999?text=Olá+Dra.+Camila!+Gostaria+de+agendar+uma+consulta." class="whatsapp-btn" style="margin-bottom:1.25rem;display:inline-flex">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Agendar pelo WhatsApp
+      </a>
+      <p style="font-size:.8125rem; color:#667085;">📍 João Pessoa - PB &nbsp;·&nbsp; ☎ (83) 99999-9999</p>
+    </div>
+    <div class="cta-map">
+      <iframe src="https://maps.google.com/maps?q=João+Pessoa,PB,Brasil&output=embed&iwloc=&z=12" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">OdontoVida · Dra. Camila Santos</div>
+    <p>© 2026 OdontoVida. Todos os direitos reservados.</p>
+    <p><a href="#">João Pessoa · PB</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
